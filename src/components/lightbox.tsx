@@ -11,6 +11,9 @@ type Props = {
   children: (open: (i: number) => void) => React.ReactNode;
 };
 
+const arrowClass =
+  "absolute z-10 bottom-4 md:bottom-auto md:top-1/2 md:-translate-y-1/2 w-12 h-12 md:w-14 md:h-14 border-2 border-paper text-paper text-3xl flex items-center justify-center hover:bg-paper hover:text-ink transition-colors";
+
 export function Lightbox({ photos, className = "", children }: Props) {
   const [index, setIndex] = useState<number | null>(null);
   const dialogRef = useRef<HTMLDivElement | null>(null);
@@ -64,7 +67,7 @@ export function Lightbox({ photos, className = "", children }: Props) {
         <div
           ref={dialogRef}
           tabIndex={-1}
-          className="fixed inset-0 z-[100] bg-ink/92 backdrop-blur-sm flex items-center justify-center p-4 focus:outline-none"
+          className="fixed inset-0 z-[100] bg-ink/92 backdrop-blur-sm flex items-center justify-center px-4 pt-16 pb-20 md:px-24 md:py-4 focus:outline-none"
           onClick={close}
           role="dialog"
           aria-modal="true"
@@ -77,7 +80,7 @@ export function Lightbox({ photos, className = "", children }: Props) {
               prev();
             }}
             aria-label="Previous photo"
-            className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 w-12 h-12 md:w-14 md:h-14 border-2 border-paper text-paper text-2xl flex items-center justify-center hover:bg-paper hover:text-ink transition-colors"
+            className={`${arrowClass} left-4 md:left-8`}
           >
             ‹
           </button>
@@ -88,7 +91,7 @@ export function Lightbox({ photos, className = "", children }: Props) {
               next();
             }}
             aria-label="Next photo"
-            className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 w-12 h-12 md:w-14 md:h-14 border-2 border-paper text-paper text-2xl flex items-center justify-center hover:bg-paper hover:text-ink transition-colors"
+            className={`${arrowClass} right-4 md:right-8`}
           >
             ›
           </button>
@@ -96,16 +99,17 @@ export function Lightbox({ photos, className = "", children }: Props) {
             type="button"
             onClick={close}
             aria-label="Close"
-            className="absolute top-4 right-4 md:top-6 md:right-6 w-10 h-10 border-2 border-paper text-paper text-lg flex items-center justify-center hover:bg-paper hover:text-ink transition-colors"
+            className="absolute z-10 top-4 right-4 md:top-6 md:right-6 w-10 h-10 border-2 border-paper text-paper text-lg flex items-center justify-center hover:bg-paper hover:text-ink transition-colors"
           >
             ×
           </button>
 
           <figure
-            className="relative max-w-5xl w-full max-h-[88vh]"
+            className="relative flex flex-col max-w-5xl w-full max-h-full"
+            aria-live="polite"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="relative w-full" style={{ height: "78vh" }}>
+            <div className="relative w-full min-h-0 h-[78dvh]">
               <Image
                 src={photos[index].src}
                 alt={photos[index].alt ?? photos[index].caption ?? ""}

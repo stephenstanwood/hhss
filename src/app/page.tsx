@@ -35,10 +35,13 @@ export default function Home() {
         {/* Masthead — issue line, like the top of a field report */}
         <div className="relative border-b border-ink/20">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 font-display uppercase tracking-[0.2em] text-[10px] md:text-[11px] text-ink-muted">
-            <span>
+            <a href="#photos" className="group text-ink-soft hover:text-purple">
               <span className="text-red" aria-hidden="true">✦ </span>
-              Field report · June 2026
-            </span>
+              Field report · December 2026
+              <span className="ml-3 text-purple underline underline-offset-4 group-hover:text-red">
+                See photos <span aria-hidden="true">↓</span>
+              </span>
+            </a>
             <span className="hidden sm:inline">Juba · Gulu · Lira · Kampala</span>
             <span className="hidden md:inline">Vol. 9 · free · take one</span>
           </div>
@@ -401,7 +404,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* FIELD DISPATCH — fresh June 2026 photos from Gulu + Juba High */}
+      {/* FIELD DISPATCH */}
       <FieldDispatch />
 
       {/* FULL-BLEED PHOTO BAND — visual breath between sections */}
