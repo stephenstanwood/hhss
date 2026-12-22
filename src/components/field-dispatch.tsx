@@ -86,6 +86,7 @@ export function FieldDispatch() {
           </p>
         </div>
 
+        <span id="open-photo" hidden>Open photo:</span>
         <Lightbox photos={ALL}>
           {(open) => (
             <>
@@ -99,7 +100,7 @@ export function FieldDispatch() {
                     <button
                       type="button"
                       onClick={() => open(i)}
-                      aria-label={`Open photo: ${p.caption}`}
+                      aria-labelledby={`open-photo photo-label-${i}`}
                       className={`relative block w-full bg-white p-2 md:p-3 shadow-lg ${p.tilt} motion-safe:hover:rotate-0 motion-safe:hover:-translate-y-1 motion-safe:transition-transform focus-visible:outline-4 focus-visible:outline-purple`}
                     >
                       <span className="relative block aspect-[4/3] overflow-hidden bg-ink/10">
@@ -116,7 +117,7 @@ export function FieldDispatch() {
                         />
                       </span>
                       <span className="tape left-1/2 -translate-x-1/2 -top-2.5" aria-hidden="true" />
-                      <span className={`flex items-center gap-2 pt-2 leading-tight ${p.month ? "justify-between px-1 md:px-2" : "justify-center"}`}>
+                      <span id={`photo-label-${i}`} className={`flex items-center gap-2 pt-2 leading-tight ${p.month ? "justify-between px-1 md:px-2" : "justify-center"}`}>
                         <span className={`font-hand ${p.month ? "text-2xl lg:text-3xl" : "text-xl lg:text-2xl"}`}>
                           {p.caption}
                         </span>
@@ -136,7 +137,7 @@ export function FieldDispatch() {
                 <button
                   type="button"
                   onClick={() => open(POLAROIDS.length)}
-                  aria-label="Open photo: morning assembly at Juba Integrated High"
+                  aria-labelledby="open-photo aerial-photo-label"
                   className="group relative block w-full aspect-[16/10] md:aspect-[2/1] border-2 border-ink overflow-hidden shadow-[8px_8px_0_var(--ink)] focus:outline-none focus-visible:ring-2 focus-visible:ring-purple"
                 >
                   <Image
@@ -147,7 +148,7 @@ export function FieldDispatch() {
                     className="object-cover group-hover:scale-[1.02] transition-transform duration-500"
                   />
                   <span className="absolute inset-0 bg-linear-to-t from-black/90 via-black/60 to-transparent md:via-black/25" />
-                  <span className="absolute left-5 right-5 bottom-5 md:left-8 md:bottom-8 flex flex-wrap items-end justify-between gap-4">
+                  <span id="aerial-photo-label" className="absolute left-5 right-5 bottom-5 md:left-8 md:bottom-8 flex flex-wrap items-end justify-between gap-4">
                     <span className="block max-w-2xl text-left">
                       <span className="block font-display uppercase tracking-tight text-paper text-3xl md:text-5xl leading-[0.95]">
                         One school.<br />One morning.

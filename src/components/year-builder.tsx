@@ -158,7 +158,7 @@ export function YearBuilder() {
               ) : (
                 <div
                   key={item.key}
-                  className="flex items-baseline justify-between gap-3 text-ink-muted/45"
+                  className="flex items-baseline justify-between gap-3 text-ink-muted"
                 >
                   <div className="flex-1 truncate">
                     <span>1× </span>
