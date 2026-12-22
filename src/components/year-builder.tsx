@@ -104,7 +104,7 @@ export function YearBuilder() {
               <button
                 type="button"
                 onClick={complete ? clear : addAll}
-                className="inline-flex items-center font-display uppercase tracking-wider text-sm bg-orange text-paper px-5 py-3 border-2 border-ink shadow-[4px_4px_0_var(--ink)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_var(--ink)] transition-all"
+                className="inline-flex items-center font-display uppercase tracking-wider text-sm bg-orange text-ink px-5 py-3 border-2 border-ink shadow-[4px_4px_0_var(--ink)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_var(--ink)] transition-all"
               >
                 {complete ? "Start over" : `The whole year · $${SCHOOL_YEAR_TOTAL}`}
               </button>
