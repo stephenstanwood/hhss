@@ -224,7 +224,7 @@ export default function Home() {
             <div className="lg:col-span-6">
               <div className="flex items-center gap-3 mb-5 flex-wrap">
                 <span className="stamp text-xs">News</span>
-                <span className="font-display uppercase tracking-[0.2em] text-xs text-red">
+                <span className="font-display uppercase tracking-[0.2em] text-xs text-[#b30e29] sm:text-red">
                   June 2026
                 </span>
               </div>
@@ -437,7 +437,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-stretch">
             <div className="lg:col-span-6 flex flex-col justify-center">
-              <div className="font-display uppercase tracking-[0.2em] text-xs text-red mb-4">
+              <div className="font-display uppercase tracking-[0.2em] text-xs text-[#b30e29] sm:text-red mb-4">
                 This year's focus
               </div>
               <h2 className="font-display uppercase tracking-tight text-6xl md:text-8xl leading-[0.85] mb-7">
@@ -563,7 +563,7 @@ export default function Home() {
 
       {/* CTA — build one student's year, line by line */}
       <section className="relative py-24 md:py-32 bg-purple text-paper overflow-hidden">
-        <div className="absolute inset-0 opacity-10 pointer-events-none" aria-hidden="true">
+        <div className="absolute inset-0 opacity-45 pointer-events-none" aria-hidden="true">
           <Marquee
             items={["donate", "give", "support", "ayúdanos", "education", "future", "act"]}
             separator="○"

@@ -41,7 +41,7 @@ const QUOTES: Testimonial[] = [
 const BG_CLASSES: Record<Testimonial["bg"], string> = {
   paper: "bg-paper text-ink",
   purple: "bg-purple text-paper",
-  orange: "bg-orange text-paper",
+  orange: "bg-orange text-ink",
 };
 
 const RULE_CLASSES: Record<Testimonial["bg"], string> = {
