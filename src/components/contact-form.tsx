@@ -2,9 +2,20 @@
 
 import { useState } from "react";
 
+import { useSearchParams } from "next/navigation";
+
+const topics = new Map([
+  ["speaking", "Invite Gabriel to speak"],
+  ["corporate-match", "Workplace matching"],
+  ["stock-donation", "Donating stock"],
+  ["donation", "A question about giving"],
+  ["partnership", "Working together"],
+]);
+
 type Status = "idle" | "submitting" | "ok" | "error";
 
 export function ContactForm() {
+  const topic = useSearchParams().get("topic") ?? "";
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState<string | null>(null);
 
@@ -84,7 +95,7 @@ export function ContactForm() {
           </label>
           <input
             id="name"
-            name="name"
+            name="name" maxLength={150}
             type="text"
             required
             autoComplete="name"
@@ -97,7 +108,7 @@ export function ContactForm() {
           </label>
           <input
             id="email"
-            name="email"
+            name="email" maxLength={254}
             type="email"
             required
             autoComplete="email"
@@ -111,6 +122,9 @@ export function ContactForm() {
           Subject (optional)
         </label>
         <input
+          key={topic}
+          defaultValue={topics.get(topic) ?? ""}
+          maxLength={200}
           id="subject"
           name="subject"
           type="text"
@@ -125,7 +139,7 @@ export function ContactForm() {
         </label>
         <textarea
           id="message"
-          name="message"
+          name="message" maxLength={5000}
           required
           rows={7}
           className={`${inputClass} resize-vertical`}
@@ -133,7 +147,7 @@ export function ContactForm() {
       </div>
 
       {status === "error" && (
-        <div className="border-2 border-red bg-red/10 px-4 py-3 text-sm text-red">
+        <div role="alert" className="border-2 border-red bg-red/10 px-4 py-3 text-sm text-red">
           {error || "Something went wrong. Try again, or email us directly."}
         </div>
       )}

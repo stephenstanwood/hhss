@@ -53,6 +53,7 @@ export function CinematicTimeline({ items }: { items: TimelineItem[] }) {
               return (
                 <Image
                   key={item.year + item.title}
+                  data-timeline="desktop"
                   src={src}
                   alt={item.imgAlt ?? item.title}
                   fill
@@ -108,7 +109,7 @@ export function CinematicTimeline({ items }: { items: TimelineItem[] }) {
             {item.img && (
               <figure className="lg:hidden bg-white p-2 border-2 border-ink shadow-[4px_4px_0_var(--orange)] mb-7">
                 <div className="relative aspect-[4/3]">
-                  <Image src={item.img} alt={item.imgAlt ?? item.title} fill sizes="(max-width: 1024px) 90vw, 0px"
+                  <Image data-timeline="mobile" src={item.img} alt={item.imgAlt ?? item.title} fill sizes="(max-width: 1024px) 90vw, 0px"
                     className={item.fit === "contain" ? "object-contain" : "object-cover"} />
                 </div>
                 {item.credit && <figcaption className="text-xs p-2 text-ink-soft">

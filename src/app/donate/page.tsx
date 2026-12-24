@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { PageDetails, pageDetails } from "@/components/page-details";
 import Image from "next/image";
 import { EmployerMatch } from "@/components/giving-tools";
 import { DonorSheet } from "@/components/donor-sheet";
@@ -9,14 +9,11 @@ import { DonationReceipt } from "@/components/donation-receipt";
 import { Reveal } from "@/components/reveal";
 import { TornEdge } from "@/components/torn-edge";
 
-export const metadata: Metadata = {
-  title: "Donate",
-  description:
-    "99% of every donation reaches the children. Helping Hands for South Sudan is an all-volunteer 501(c)(3). Tax ID 82-5215402.",
-  alternates: {
-    canonical: "/donate",
-  },
-};
+export const metadata = pageDetails(
+  "Donate",
+  "99% of every donation reaches the children. Helping Hands for South Sudan is an all-volunteer 501(c)(3). Tax ID 82-5215402.",
+  "/donate", "/photos/field/juba-classroom-2026.jpg", "Students in a classroom in Juba",
+);
 
 type Tier = { amount: number; headline: string; body: string; featured?: boolean };
 const TIERS: Tier[] = [
@@ -33,6 +30,7 @@ const TIERS: Tier[] = [
 export default function Donate() {
   return (
     <>
+      <PageDetails page={metadata} />
       <MatchBanner placement="donate" />
       <section className="border-b-2 border-ink">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">

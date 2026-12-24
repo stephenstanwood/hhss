@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { PageDetails, pageDetails } from "@/components/page-details";
 import Image from "next/image";
 import { GabrielSignature } from "@/components/signature";
 import Link from "next/link";
@@ -6,14 +6,11 @@ import { CinematicTimeline, type TimelineItem } from "@/components/cinematic-tim
 import { Reveal } from "@/components/reveal";
 import { TornEdge } from "@/components/torn-edge";
 
-export const metadata: Metadata = {
-  title: "Our Story",
-  description:
-    "Founded in 2018 by Gabriel Nyok. Helping Hands for South Sudan is a 501(c)(3) nonprofit with six partner schools across South Sudan and Uganda.",
-  alternates: {
-    canonical: "/our-story",
-  },
-};
+export const metadata = pageDetails(
+  "Our Story",
+  "Founded in 2018 by Gabriel Nyok. Helping Hands for South Sudan is a 501(c)(3) nonprofit with six partner schools across South Sudan and Uganda.",
+  "/our-story", "/photos/field/gabriel-classroom.jpg", "Gabriel Nyok in a classroom",
+);
 
 const TIMELINE: TimelineItem[] = [
   {
@@ -118,6 +115,7 @@ const BOARD = [
 export default function OurStory() {
   return (
     <>
+      <PageDetails page={metadata} />
       <section className="border-b-2 border-ink">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
           <div className="grid lg:grid-cols-12 gap-10 items-end">

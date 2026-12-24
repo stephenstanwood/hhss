@@ -1,15 +1,12 @@
-import type { Metadata } from "next";
+import { PageDetails, pageDetails } from "@/components/page-details";
 import { VideoFacade } from "@/components/video-facade";
 import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "Events & Press",
-  description:
-    "Talks, videos, and press coverage. Helping Hands for South Sudan founder Gabriel Nyok speaks regularly to Bay Area groups when in California.",
-  alternates: {
-    canonical: "/events",
-  },
-};
+export const metadata = pageDetails(
+  "Events & Press",
+  "Talks, videos, and press coverage. Helping Hands for South Sudan founder Gabriel Nyok speaks regularly to Bay Area groups when in California.",
+  "/events", "/photos/gabriel/speaking.jpg", "Gabriel Nyok speaking to a group",
+);
 
 type Talk = { date: string; venue: string; location: string; note?: string };
 
@@ -51,6 +48,7 @@ const VIDEOS: Video[] = [
 export default function Events() {
   return (
     <>
+      <PageDetails page={metadata} films={VIDEOS} />
       {/* HERO */}
       <section className="border-b-2 border-ink">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
