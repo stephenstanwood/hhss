@@ -1,19 +1,18 @@
-import type { Metadata } from "next";
+import { PageDetails, pageDetails } from "@/components/page-details";
+import { Suspense } from "react";
 import Link from "next/link";
 import { ContactForm } from "@/components/contact-form";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description:
-    "Get in touch with Helping Hands for South Sudan. Speaking inquiries, donations, partnerships, or just questions; we read every message.",
-  alternates: {
-    canonical: "/contact",
-  },
-};
+export const metadata = pageDetails(
+  "Contact",
+  "Get in touch with Helping Hands for South Sudan. Speaking inquiries, donations, partnerships, or just questions. We read every message.",
+  "/contact", "/photos/field/trip-2020.jpg", "A visit to a partner school",
+);
 
 export default function Contact() {
   return (
     <>
+      <PageDetails page={metadata} />
       <section className="border-b-2 border-ink">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
           <div className="grid lg:grid-cols-12 gap-10 items-end">
@@ -65,7 +64,7 @@ export default function Contact() {
                     rel="noopener noreferrer"
                     className="hover:text-purple"
                   >
-                    facebook.com/helpinghands4southsudan
+                    Facebook
                   </a>
                   <a
                     href="https://www.instagram.com/helpinghands4southsudan/"
@@ -73,8 +72,9 @@ export default function Contact() {
                     rel="noopener noreferrer"
                     className="hover:text-purple"
                   >
-                    instagram.com/helpinghands4southsudan
+                    Instagram
                   </a>
+                  <a className="hover:text-purple" href="https://www.youtube.com/@helpinghandsforsouthsudan">YouTube</a>
                 </div>
 
                 <div className="dotted-rule my-5" />
@@ -101,7 +101,7 @@ export default function Contact() {
           <h2 className="font-display uppercase tracking-tight text-4xl md:text-6xl mb-10">
             Drop us a line.
           </h2>
-          <ContactForm />
+          <Suspense fallback={<p>Loading form…</p>}><ContactForm /></Suspense>
         </div>
       </section>
 

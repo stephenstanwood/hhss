@@ -322,3 +322,5 @@ body {
   .donor-sheet tfoot :is(th,td) { font-weight: bold; }
   .donor-sheet a { text-decoration: underline; }
 }
+
+header nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: .27em; }

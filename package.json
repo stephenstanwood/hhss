@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "audit:content": "node --experimental-strip-types scripts/audit-content.mjs",
     "start": "next start"
   },
   "dependencies": {

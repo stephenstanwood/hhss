@@ -1,16 +1,13 @@
-import type { Metadata } from "next";
+import { PageDetails, pageDetails } from "@/components/page-details";
 import Image from "next/image";
 import Link from "next/link";
 import { LostBoysStrip } from "@/components/lost-boys-strip";
 
-export const metadata: Metadata = {
-  title: "About South Sudan",
-  description:
-    "South Sudan has the lowest literacy rate in the world and one of the largest displaced populations. Learn about the country, the conflict, and why education is the long way out.",
-  alternates: {
-    canonical: "/about-south-sudan",
-  },
-};
+export const metadata = pageDetails(
+  "About South Sudan",
+  "South Sudan has the lowest literacy rate in the world and one of the largest displaced populations. Learn about the country, the conflict, and why education is the long way out.",
+  "/about-south-sudan", "/photos/field/children-group.jpg", "Children at a partner school",
+);
 
 const FACTS = [
   {
@@ -42,6 +39,7 @@ const FACTS = [
 export default function AboutSouthSudan() {
   return (
     <>
+      <PageDetails page={metadata} />
       <section className="border-b-2 border-ink">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
           <div className="grid lg:grid-cols-12 gap-10 items-end">
