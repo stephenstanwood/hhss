@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { Reveal } from "@/components/reveal";
+import { EmployerMatch, ShareWork } from "@/components/giving-tools";
 import { ThanksAmount } from "@/components/thanks-amount";
 
 export const metadata: Metadata = {
@@ -49,8 +50,7 @@ export default function ThankYou() {
               <li>
                 <strong className="text-ink">Your receipt</strong> arrives by
                 email from PayPal. We're a 501(c)(3), EIN{" "}
-                <span className="font-mono">82-5215402</span>, so it's
-                tax-deductible.
+                <span className="font-mono">82-5215402</span>. Keep your receipt with your tax records.
               </li>
               <li>
                 <strong className="text-ink">Your money</strong> goes to
@@ -65,6 +65,9 @@ export default function ThankYou() {
             </ul>
           </div>
         </Reveal>
+
+        <EmployerMatch compact />
+        <ShareWork />
 
         <Reveal variant="write" delay={450}>
           <p className="font-hand text-3xl md:text-4xl text-ink mt-10">
