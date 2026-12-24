@@ -10,6 +10,7 @@ const nextConfig: NextConfig = {
       permanent: true,
     }];
   },
+  images: { qualities: [70, 75], imageSizes: [32, 48, 64, 96, 128, 240, 256, 384, 480] },
   turbopack: {
     root: path.resolve(__dirname),
   },

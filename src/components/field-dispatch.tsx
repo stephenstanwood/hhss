@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef, useState } from "react";
 import Image from "next/image";
 import { Lightbox } from "@/components/lightbox";
 import { Reveal } from "@/components/reveal";
@@ -52,18 +53,58 @@ const POLAROIDS: Shot[] = [
     alt: "Stacks of blocks and timber beside the new walls, with red-roofed school buildings across the yard",
     tilt: "rotate-2",
   },
+  { src: "/photos/december2026/celebration-flags.jpg", caption: "Under the flags", alt: "Students in pink gather beneath flags", tilt: "rotate-1" },
+  { src: "/photos/december2026/celebration-camera.jpg", caption: "Behind the camera", alt: "A camera faces down the red carpet", tilt: "-rotate-1" },
+  { src: "/photos/december2026/celebration-microphone.jpg", caption: "At the microphone", alt: "A student in a gown holds a microphone", tilt: "rotate-2" },
+  { src: "/photos/december2026/classrooms-worksite.jpg", caption: "Work in progress", alt: "A worker beside the rising classroom walls", tilt: "rotate-1" },
+  { src: "/photos/december2026/classrooms-window-detail.jpg", caption: "Window openings", alt: "Blockwork around classroom windows", tilt: "-rotate-2" },
+  { src: "/photos/december2026/classrooms-sand-and-gravel.jpg", caption: "Sand and gravel", alt: "Piles of building materials beside the new walls", tilt: "rotate-1" },
+  { src: "/photos/june2026/gulu-tarp-wide.jpg", caption: "Schoolyard in Gulu", alt: "Students sit together on an orange tarp", tilt: "-rotate-1" },
+  { src: "/photos/june2026/juba-assembly-building.jpg", caption: "Juba High", alt: "The school building behind the students at assembly", tilt: "rotate-1" },
+  { src: "/photos/june2026/gulu-girls-road.jpg", caption: "On the road", alt: "Two students in red uniforms on a road in Gulu", tilt: "-rotate-1" },
+  { src: "/photos/june2026/juba-rows-building.jpg", caption: "Rows of blue", alt: "Students in blue uniforms outside the school in Juba", tilt: "rotate-2" },
+  { src: "/photos/june2026/gulu-girls-walking.jpg", caption: "Walking together", alt: "Students walking together in Gulu", tilt: "-rotate-1" },
+  { src: "/photos/june2026/juba-assembly-wide.jpg", caption: "Morning in Juba", alt: "Students gathered in the courtyard for assembly", tilt: "rotate-1" },
 ];
 
-const AERIAL = {
-  src: "/photos/june2026/juba-assembly-aerial.jpg",
-  caption: "Morning assembly at Juba Integrated High · June 2026",
-  alt: "Aerial view of the entire Juba Integrated High student body gathered for morning assembly",
-};
+const highlights = ["classrooms-walls", "celebration-caps-and-garlands", "gulu-tarp-wide",
+  "juba-rows-building", "classrooms-doorways", "celebration-flags"]
+  .map(slug => POLAROIDS.find(photo => photo.src.endsWith("/" + slug + ".jpg"))!);
 
-// Lightbox set: the six polaroids, then the aerial as the last frame.
-const ALL = [...POLAROIDS, AERIAL];
+const albums = ["All · 2026", "Dec · Two new classrooms", "Nov · School celebration", "Jun · Gulu & Juba"];
+const folders = ["", "/classrooms-", "/celebration-", "/june2026/"];
+
+function Assembly() {
+  const player = useRef<HTMLVideoElement>(null);
+  const [started, setStarted] = useState(false);
+  return (
+    <div className="mt-10 bg-ink text-paper p-4 md:p-8 border-2 border-ink shadow-[7px_7px_0_var(--orange)] grid md:grid-cols-[1fr_2fr] gap-6 items-center">
+      <div>
+        <h3 className="font-display text-3xl md:text-5xl uppercase leading-none">One school.<br />One morning.</h3>
+        <p className="font-hand text-2xl mt-4">Morning assembly at Juba Integrated High</p>
+      </div>
+      <div className="relative">
+        <video ref={player} controls playsInline preload="none" width={640} height={360}
+          className="aspect-video w-full bg-black object-contain" aria-label="Students singing at Juba Integrated High"
+          poster="/photos/june2026/juba-assembly-aerial.jpg" src="/videos/juba-assembly-june2026.mp4"
+          onPlay={() => setStarted(true)} onEnded={() => setStarted(false)}>
+          <track kind="captions" src="/videos/juba-assembly-june2026.vtt" label="English" srcLang="en" default />
+        </video>
+        {!started && <button type="button" onClick={() => {
+          const video = player.current;
+          if (!video) return;
+          video.focus();
+          void video.play().catch(() => setStarted(true));
+        }} className="absolute inset-0 m-auto h-fit w-fit max-w-[90%] px-4 py-3 bg-purple text-paper border-2 border-white shadow-[4px_4px_0_var(--ink)] font-display uppercase">▶ Press play with sound · 0:35</button>}
+      </div>
+    </div>
+  );
+}
 
 export function FieldDispatch() {
+  const [active, select] = useState(0);
+  const shots = active === 0 ? highlights
+    : POLAROIDS.filter(shot => shot.src.includes(folders[active]));
   return (
     <section
       id="photos"
@@ -76,8 +117,8 @@ export function FieldDispatch() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         <div className="grid md:grid-cols-2 gap-6 md:gap-10 items-end mb-10 md:mb-14">
           <h2 id="photos-title" className="font-display uppercase tracking-tight text-5xl md:text-6xl lg:text-7xl leading-[0.95]">
-            The latest<br />
-            from <span className="scribble scribble--purple">Gabriel.</span>
+            Field journal<br />
+            <span className="scribble scribble--purple">2026</span>
           </h2>
           <p className="max-w-lg text-lg lg:text-xl text-ink-soft leading-relaxed">
             In November, our founder Gabriel shared photos of students in caps
@@ -87,15 +128,33 @@ export function FieldDispatch() {
         </div>
 
         <span id="open-photo" hidden>Open photo:</span>
-        <Lightbox photos={ALL}>
+        <div role="tablist" aria-label="School photo albums" className="grid grid-cols-2 md:flex gap-1">
+          {albums.map((label, index) => (
+            <button type="button" key={label} role="tab" id={"folder-"+index} aria-controls="album"
+              aria-selected={active === index} tabIndex={active === index ? 0 : -1}
+              className={"min-h-12 px-2 md:px-5 py-3 font-display text-sm md:text-base uppercase rounded-t-lg border-2 border-ink " +
+                (active === index ? "bg-purple text-white" : "bg-paper-deep hover:bg-orange/25")}
+              onClick={() => select(index)}
+              onKeyDown={(e) => {
+                const i = ["ArrowRight", "ArrowLeft", "Home", "End"].indexOf(e.key);
+                if (i === -1) return;
+                e.preventDefault();
+                const next = [(active+1)%4, (active+3)%4, 0, 3][i];
+                select(next);
+                document.getElementById("folder-"+next)?.focus();
+              }}>{label}</button>
+          ))}
+        </div>
+        <div id="album" role="tabpanel" aria-labelledby={"folder-"+active} className="pt-9 border-t-4 border-purple">
+        <Lightbox key={active} photos={shots}>
           {(open) => (
             <>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-8 md:gap-x-8 md:gap-y-12">
-                {POLAROIDS.map((p, i) => (
+                {shots.map((p, i) => (
                   <Reveal
                     key={p.src}
                     variant="develop"
-                    className={p.month ? "col-span-2" : ""}
+                    className={i < 2 ? "col-span-2" : ""}
                   >
                     <button
                       type="button"
@@ -109,16 +168,16 @@ export function FieldDispatch() {
                           alt={p.alt}
                           fill
                           sizes={
-                            p.month
+                            i < 2
                               ? "(max-width: 767px) 95vw, (max-width: 1280px) 46vw, 568px"
                               : "(max-width: 767px) 45vw, (max-width: 1280px) 22vw, 256px"
                           }
-                          className="object-cover"
+                          className={/camera|microphone|girls-road/.test(p.src) ? "object-contain bg-ink" : "object-cover"}
                         />
                       </span>
                       <span className="tape left-1/2 -translate-x-1/2 -top-2.5" aria-hidden="true" />
-                      <span id={`photo-label-${i}`} className={`flex items-center gap-2 pt-2 leading-tight ${p.month ? "justify-between px-1 md:px-2" : "justify-center"}`}>
-                        <span className={`font-hand ${p.month ? "text-2xl lg:text-3xl" : "text-xl lg:text-2xl"}`}>
+                      <span id={`photo-label-${i}`} className={`flex items-center gap-2 pt-2 leading-tight ${i < 2 ? "justify-between px-1 md:px-2" : "justify-center"}`}>
+                        <span className={`font-hand ${i < 2 ? "text-2xl lg:text-3xl" : "text-xl lg:text-2xl"}`}>
                           {p.caption}
                         </span>
                         {p.month && (
@@ -132,47 +191,11 @@ export function FieldDispatch() {
                 ))}
               </div>
 
-              {/* Wide anchor — the whole school in one frame */}
-              <Reveal variant="develop" delay={120} className="mt-12 md:mt-16">
-                <button
-                  type="button"
-                  onClick={() => open(POLAROIDS.length)}
-                  aria-labelledby="open-photo aerial-photo-label"
-                  className="group relative block w-full aspect-[16/10] md:aspect-[2/1] border-2 border-ink overflow-hidden shadow-[8px_8px_0_var(--ink)] focus:outline-none focus-visible:ring-2 focus-visible:ring-purple"
-                >
-                  <Image
-                    src={AERIAL.src}
-                    alt={AERIAL.alt}
-                    fill
-                    sizes="(max-width: 1280px) 100vw, 1216px"
-                    className="object-cover group-hover:scale-[1.02] transition-transform duration-500"
-                  />
-                  <span className="absolute inset-0 bg-linear-to-t from-black/90 via-black/60 to-transparent md:via-black/25" />
-                  <span id="aerial-photo-label" className="absolute left-5 right-5 bottom-5 md:left-8 md:bottom-8 flex flex-wrap items-end justify-between gap-4">
-                    <span className="block max-w-2xl text-left">
-                      <span className="block font-display uppercase tracking-tight text-paper text-3xl md:text-5xl leading-[0.95]">
-                        One school.<br />One morning.
-                      </span>
-                      <span className="block font-hand text-xl md:text-2xl text-paper mt-2">
-                        {AERIAL.caption}
-                      </span>
-                    </span>
-                    <span
-                      className="hidden sm:flex shrink-0 items-center justify-center bg-red text-paper border-2 border-ink w-28 h-28 md:w-32 md:h-32 rounded-full font-display uppercase tracking-tight text-center leading-tight text-xs md:text-sm shadow-[4px_4px_0_var(--ink)]"
-                      style={{ transform: "rotate(7deg)" }}
-                    >
-                      Six<br />schools<br />like this
-                    </span>
-                  </span>
-                </button>
-              </Reveal>
             </>
           )}
         </Lightbox>
-
-        <p className="font-hand text-2xl md:text-3xl text-ink mt-10 text-center">
-          This is what your donations look like on the ground. ✦
-        </p>
+        </div>
+        <Assembly />
       </div>
     </section>
   );

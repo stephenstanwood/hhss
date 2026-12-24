@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { GabrielSignature } from "@/components/signature";
 import Link from "next/link";
 import { CinematicTimeline, type TimelineItem } from "@/components/cinematic-timeline";
 import { Reveal } from "@/components/reveal";
@@ -38,6 +39,7 @@ const TIMELINE: TimelineItem[] = [
     title: "Resettled in California.",
     body: "After earning a UNICEF scholarship to attend school in Kenya, and then teaching at the camp himself, Gabriel is among the South Sudanese refugees brought to the U.S. by the U.S. government. He lands in the Bay Area and enrolls at De Anza College.",
     img: "/photos/field/gabriel-arriving-usa.jpg",
+    fit: "contain",
     imgAlt: "Gabriel and other South Sudanese young people on the day they arrived in the U.S., 2006",
   },
   {
@@ -52,6 +54,7 @@ const TIMELINE: TimelineItem[] = [
     title: "Helping Hands is founded.",
     body: "Gabriel and a group of fellow former Lost Boys file for 501(c)(3) status. The IRS grants exemption with an effective date of February 26, 2018. The same year, Gabriel earns his BS from San Jose State, with a Justice Studies major and Human Rights minor.",
     img: "/photos/gabriel/graduation-sjsu-2018.jpg",
+    fit: "contain",
     imgAlt: "Gabriel at his SJSU graduation in 2018",
   },
   {
@@ -59,6 +62,7 @@ const TIMELINE: TimelineItem[] = [
     title: "Family moves back to Africa.",
     body: "After 16 years in the U.S. and five children born in California, Gabriel and Roda move the family to Kampala, Uganda, closer to the schools, the camps, and the work. He returns to the U.S. periodically for speaking and fundraising.",
     img: "/photos/gabriel/gabriel-family.jpg",
+    fit: "contain",
     imgAlt: "Gabriel with Roda and two of their children",
   },
   {
@@ -74,6 +78,13 @@ const TIMELINE: TimelineItem[] = [
     body: "Across South Sudan and Uganda, HHSS sponsors 1,500 students at six partner schools. The board is still all-volunteer. Gabriel still takes no income from donations.",
     img: "/photos/field/classroom-red.jpg",
     imgAlt: "Classroom of students in red uniforms at a partner school",
+  },
+  {
+    year: "2026",
+    title: "Third in the nation. Two classrooms taking shape.",
+    body: "In June, the 2025 CSE results placed Kenyi Lado Lawon of Juba Integrated High third among 45,776 candidates. In 2026, HHSS supported more than 1,500 students across six schools. By December, the walls of two new classrooms were going up.",
+    img: "/photos/december2026/classrooms-walls.jpg",
+    imgAlt: "Stacks of blocks and scaffolding beside the walls of two classrooms under construction",
   },
 ];
 
@@ -125,6 +136,7 @@ export default function OurStory() {
                 school?</em> The answer turned out to be small, and
                 the work turned out to be big.
               </p>
+              <GabrielSignature animate className="text-purple mt-4" />
             </div>
             <div className="lg:col-span-5">
               <div className="relative max-w-sm mx-auto lg:ml-auto">
@@ -132,10 +144,10 @@ export default function OurStory() {
                   <div className="polaroid" style={{ transform: "rotate(-3deg)" }}>
                     <div className="tape -top-3 left-12" />
                     <Image
-                      src="/photos/gabriel/portrait.jpg"
-                      alt="Gabriel Nyok, founder"
-                      width={600}
-                      height={750}
+                      src="/photos/field/gabriel-classroom.jpg"
+                      alt="Gabriel Nyok with a class in Juba"
+                      width={864}
+                      height={784}
                       className="w-full h-auto block"
                     />
                     <div className="text-center font-hand text-xl mt-1">

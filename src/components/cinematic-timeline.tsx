@@ -9,6 +9,7 @@ export type TimelineItem = {
   body: string;
   img?: string;
   imgAlt?: string;
+  fit?: "contain" | "cover";
   credit?: { text: string; href?: string };
 };
 
@@ -42,7 +43,7 @@ export function CinematicTimeline({ items }: { items: TimelineItem[] }) {
 
   return (
     <div className="grid lg:grid-cols-12 gap-8 lg:gap-14">
-      <div className="lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
+      <div className="hidden lg:block lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
         <div className="relative max-w-md mx-auto">
           <div className="absolute -inset-4 bg-orange/30 -rotate-2" aria-hidden="true" />
           <div className="relative aspect-[4/5] border-2 border-ink overflow-hidden bg-ink/10">
@@ -56,9 +57,9 @@ export function CinematicTimeline({ items }: { items: TimelineItem[] }) {
                   alt={item.imgAlt ?? item.title}
                   fill
                   sizes="(max-width: 1024px) 80vw, 460px"
-                  className="object-cover transition-opacity duration-700"
+                  className={item.fit === "contain" ? "object-contain p-3 bg-white motion-safe:transition-opacity" : "object-cover motion-safe:transition-opacity"}
+                  aria-hidden={i !== active}
                   style={{ opacity: i === active ? 1 : 0 }}
-                  priority={i === 0}
                 />
               );
             })}
@@ -104,6 +105,17 @@ export function CinematicTimeline({ items }: { items: TimelineItem[] }) {
               }`}
               aria-hidden="true"
             />
+            {item.img && (
+              <figure className="lg:hidden bg-white p-2 border-2 border-ink shadow-[4px_4px_0_var(--orange)] mb-7">
+                <div className="relative aspect-[4/3]">
+                  <Image src={item.img} alt={item.imgAlt ?? item.title} fill sizes="(max-width: 1024px) 90vw, 0px"
+                    className={item.fit === "contain" ? "object-contain" : "object-cover"} />
+                </div>
+                {item.credit && <figcaption className="text-xs p-2 text-ink-soft">
+                  {item.credit.href ? <a href={item.credit.href} className="underline">{item.credit.text}</a> : item.credit.text}
+                </figcaption>}
+              </figure>
+            )}
             <div className="font-display uppercase tracking-[0.25em] text-xs text-purple mb-2">
               {item.year}
             </div>
