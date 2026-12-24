@@ -2,43 +2,22 @@
 
 import { useEffect, useState } from "react";
 
-// East Africa Time = UTC+3 (Juba, South Sudan + Kampala, Uganda).
-// Approximate sunrise/sunset for Juba (~4.85°N): roughly 06:30 → 18:45 year-round.
-function getJubaState() {
-  const now = new Date();
-  const utcMs = now.getTime() + now.getTimezoneOffset() * 60_000;
-  const eat = new Date(utcMs + 3 * 60 * 60 * 1000);
-
-  const h = eat.getHours();
-  const m = eat.getMinutes();
-  const minutes = h * 60 + m;
-
-  // dawn 06:00–06:45, day 06:45–18:30, dusk 18:30–19:15, night otherwise
-  let phase: "night" | "dawn" | "day" | "dusk";
-  if (minutes >= 360 && minutes < 405) phase = "dawn";
-  else if (minutes >= 405 && minutes < 1110) phase = "day";
-  else if (minutes >= 1110 && minutes < 1155) phase = "dusk";
-  else phase = "night";
-
-  const hh = ((h + 11) % 12) + 1;
-  const mm = m.toString().padStart(2, "0");
-  const ampm = h < 12 ? "am" : "pm";
-
-  return { time: `${hh}:${mm}${ampm}`, phase };
-}
+import { getJubaState } from "@/lib/calendar";
 
 const ICON: Record<string, string> = {
   night: "☾",
   dawn: "☀",
   day: "☀",
+  school: "☀",
   dusk: "☾",
 };
 
 const LABEL: Record<string, string> = {
   night: "after dark",
-  dawn: "sunrise",
-  day: "in session",
-  dusk: "sundown",
+  dawn: "dawn",
+  day: "daylight",
+  school: "school day",
+  dusk: "dusk",
 };
 
 export function JubaClock() {

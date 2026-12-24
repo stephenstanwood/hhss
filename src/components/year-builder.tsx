@@ -1,5 +1,6 @@
 "use client";
 
+import { MatchBanner } from "@/components/match-banner";
 import { useRef, useState } from "react";
 import {
   SCHOOL_YEAR_ITEMS,
@@ -68,7 +69,7 @@ export function YearBuilder() {
                   onClick={() => toggle(item.key)}
                   className={`w-full text-left border-2 border-ink p-4 md:p-5 transition-all ${
                     on
-                      ? "bg-green text-paper shadow-[2px_2px_0_var(--ink)] translate-x-[2px] translate-y-[2px]"
+                      ? "bg-[#315c1e] text-paper shadow-[2px_2px_0_var(--ink)] translate-x-[2px] translate-y-[2px]"
                       : "bg-paper text-ink shadow-[5px_5px_0_var(--ink)] hover:-translate-y-0.5"
                   }`}
                   style={{ transform: `rotate(${TILTS[i] ?? 0}deg)` }}
@@ -137,7 +138,7 @@ export function YearBuilder() {
             HHSS · School Year Receipt
           </div>
           <div className="text-center text-[11px] text-ink-muted mb-5">
-            One Student · East Africa · 2026
+            Current Juba School Budget
           </div>
 
           <div className="border-y-2 border-dashed border-ink/40 py-4 space-y-2">
@@ -190,7 +191,7 @@ export function YearBuilder() {
           {/* PAID stamp lands when the year is complete */}
           {complete && (
             <div
-              className="paid-stamp-in pointer-events-none absolute left-1/2 top-[44%] -translate-x-1/2 -translate-y-1/2 mix-blend-multiply"
+              className="paid-stamp-in pointer-events-none mx-auto mt-6 mb-3 w-fit mix-blend-multiply"
               aria-hidden="true"
             >
               <div className="border-[3px] border-red text-red px-6 py-3 text-center">
@@ -204,6 +205,8 @@ export function YearBuilder() {
             </div>
           )}
         </div>
+
+        <MatchBanner placement="builder" />
 
         {/* PayPal handoff carries the built amount */}
         <form

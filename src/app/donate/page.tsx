@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { MatchBanner } from "@/components/match-banner";
 import { PayPalDonate } from "@/components/paypal-donate";
 import { PayPalOverlay } from "@/components/paypal-overlay";
 import { DonationReceipt } from "@/components/donation-receipt";
@@ -30,6 +31,7 @@ const TIERS: Tier[] = [
 export default function Donate() {
   return (
     <>
+      <MatchBanner placement="donate" />
       <section className="border-b-2 border-ink">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
           <div className="grid lg:grid-cols-12 gap-10 items-end">
@@ -79,21 +81,18 @@ export default function Donate() {
         </div>
       </section>
 
-      {/* 99% BRAND BAND — kid faces + the headline number */}
-      <section className="relative bg-ink border-b-2 border-ink">
-        <div className="relative aspect-[16/9] md:aspect-[21/9] max-h-[60vh] overflow-hidden">
-          <Image
-            src="/photos/brand/99-percent.jpg"
-            alt="Two children's faces with 99% overlaid — 99% of every donation reaches the kids"
-            fill
-            sizes="100vw"
-            className="object-cover"
-          />
-        </div>
-        <div className="bg-paper py-5 border-y-2 border-ink">
-          <p className="font-display uppercase tracking-[0.25em] text-center text-xs md:text-sm text-ink-muted">
-            99% of every donation · directly to the children
-          </p>
+      <section aria-label="Where your gift goes" className="grid md:grid-cols-[3fr_2fr] w-full bg-purple text-paper border-b-2 border-ink">
+        <Image
+          src="/photos/field/juba-classroom-2026.jpg"
+          alt="Students gathered in a classroom in Juba"
+          width={2048} height={1536}
+          sizes="(min-width: 768px) 60vw, 100vw"
+          className="w-full h-auto self-center"
+        />
+        <div className="text-center px-5 py-10 self-center">
+          <p className="font-display text-gold text-[clamp(6rem,17vw,19rem)] leading-none tracking-tight">99%</p>
+          <h2 className="font-display text-3xl lg:text-5xl uppercase mt-3">Goes to the kids</h2>
+          <p className="mt-5 text-lg">About 1% covers overhead.<br />Our volunteers take no salary.</p>
         </div>
       </section>
 
@@ -128,7 +127,7 @@ export default function Donate() {
       </section>
 
       {/* TIERS */}
-      <section className="py-16 md:py-24 border-b-2 border-ink">
+      <section id="tiers" className="scroll-mt-24 py-16 md:py-24 border-b-2 border-ink">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-baseline justify-between mb-10">
             <h2 className="font-display uppercase tracking-tight text-4xl md:text-6xl">
@@ -203,7 +202,7 @@ export default function Donate() {
               </p>
               <p className="text-[14px] text-paper/60 leading-relaxed max-w-2xl">
                 On the PayPal page, tick{" "}
-                <em>&ldquo;Make this a monthly donation&rdquo;</em> before you
+                <em>&ldquo;Make this a monthly donation&rdquo;</em>{" "}before you
                 confirm.
               </p>
             </div>
@@ -224,7 +223,7 @@ export default function Donate() {
           <div className="grid md:grid-cols-2 gap-8 md:gap-14">
             <div>
               <h3 className="font-display uppercase tracking-tight text-3xl md:text-5xl leading-tight mb-5">
-                Or pick<br />your own amount.
+                Or pick{" "}<br />your own amount.
               </h3>
               <p className="text-ink-soft mb-7 max-w-md">
                 Any amount, one-time or recurring. The PayPal window opens

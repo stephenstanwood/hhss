@@ -243,9 +243,9 @@ body {
 }
 
 @keyframes paid-stamp-in {
-  0% { transform: rotate(-14deg) scale(2.4); opacity: 0; }
-  55% { transform: rotate(-9deg) scale(0.94); opacity: 1; }
-  100% { transform: rotate(-10deg) scale(1); opacity: 1; }
+  0% { transform: rotate(-6deg) scale(1.05); opacity: 0; }
+  55% { transform: rotate(-2deg) scale(0.94); opacity: 1; }
+  100% { transform: rotate(-3deg) scale(1); opacity: 1; }
 }
 .paid-stamp-in {
   animation: paid-stamp-in 0.4s cubic-bezier(0.2, 1.6, 0.4, 0.9) both;
