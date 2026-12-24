@@ -127,10 +127,10 @@ export function WallOfKids() {
               style={{ transform: "rotate(-3deg)" }}
             >
               <div className="font-display leading-none text-7xl lg:text-8xl tracking-tight">
-                1,500
+                1,500+
               </div>
               <div className="font-display uppercase tracking-[0.3em] text-xs mt-2">
-                kids · last year
+                students in 2026
               </div>
             </div>
           </div>

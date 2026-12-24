@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { MatchBanner } from "@/components/match-banner";
 import Link from "next/link";
 import { Marquee } from "@/components/marquee";
 import { JubaClock } from "@/components/juba-clock";
@@ -16,7 +17,7 @@ type Stat =
   | { kind: "text"; text: string; label: string };
 
 const STATS: Stat[] = [
-  { kind: "num", value: 1500, label: "Supported last year" },
+  { kind: "num", value: 1500, suffix: "+", label: "Students supported (2026)" },
   { kind: "num", value: 6, label: "Partner schools" },
   { kind: "num", value: 1, suffix: "%", prefix: "~", label: "Operating overhead" },
   { kind: "text", text: "Est. 2018", label: "Volunteer-run" },
@@ -25,6 +26,7 @@ const STATS: Stat[] = [
 export default function Home() {
   return (
     <>
+      <MatchBanner placement="home" />
       {/* HERO — the cover of the zine */}
       <section className="relative overflow-hidden border-b-2 border-ink">
         <div className="absolute inset-0 pointer-events-none">
@@ -137,7 +139,7 @@ export default function Home() {
                       className="flex items-center justify-center bg-red text-paper border-2 border-ink w-28 h-28 rounded-full font-display uppercase tracking-tight text-center leading-tight text-sm shadow-[4px_4px_0_var(--ink)]"
                       style={{ transform: "rotate(8deg)" }}
                     >
-                      1,500<br />kids<br />supported<br />last year
+                      1,500+<br />students<br />in 2026
                     </div>
                   </Reveal>
                   {/* Price tag — the whole pitch, hanging off the cover photo */}
@@ -236,11 +238,11 @@ export default function Home() {
               </Reveal>
               <div className="space-y-5 text-lg md:text-xl text-ink-soft leading-relaxed max-w-xl">
                 <p>
-                  South Sudan just released the results of the{" "}
+                  In June 2026, South Sudan released the results of the{" "}
                   <strong className="text-ink">
                     Certificate of Secondary Education
                   </strong>
-                  , the national exam that 45,776 students sat last December
+                  , the national exam that 45,776 students sat in December 2025
                   at 521 schools across the country.
                 </p>
                 <p>
@@ -438,7 +440,7 @@ export default function Home() {
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-stretch">
             <div className="lg:col-span-6 flex flex-col justify-center">
               <div className="font-display uppercase tracking-[0.2em] text-xs text-[#b30e29] sm:text-red mb-4">
-                This year's focus
+                Our focus in 2026
               </div>
               <h2 className="font-display uppercase tracking-tight text-6xl md:text-8xl leading-[0.85] mb-7">
                 More girls<br />
@@ -448,7 +450,7 @@ export default function Home() {
                 When a family in South Sudan can only send one kid to school,
                 they almost always choose the boy. As a result, girls are the
                 most under-educated group in the country. We're flipping that —
-                <strong className="text-ink"> sending more girls than boys this year.</strong>
+                <strong className="text-ink"> sending more girls than boys in 2026.</strong>
               </p>
               <Reveal variant="write" delay={150}>
                 <blockquote className="relative pl-7 mt-4">
@@ -565,7 +567,7 @@ export default function Home() {
       <section className="relative py-24 md:py-32 bg-purple text-paper overflow-hidden">
         <div className="absolute inset-0 opacity-45 pointer-events-none" aria-hidden="true">
           <Marquee
-            items={["donate", "give", "support", "ayúdanos", "education", "future", "act"]}
+            items={["donate", "give", "support", "asante", "education", "future", "act"]}
             separator="○"
           />
         </div>

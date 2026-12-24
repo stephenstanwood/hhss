@@ -12,15 +12,6 @@ export const metadata: Metadata = {
 
 type Talk = { date: string; venue: string; location: string; note?: string };
 
-const UPCOMING: Talk[] = [
-  {
-    date: "Summer 2026",
-    venue: "Team trip to East Africa",
-    location: "Uganda + South Sudan",
-    note: "Board members Ron Dickel and Rev. David Watermulder visit the partner schools and meet with Gabriel, teachers, and administrators.",
-  },
-];
-
 const TALK_HIGHLIGHTS: Talk[] = [
   { date: "Nov 23, 2025", venue: "Presbyterian Church of Los Gatos", location: "Los Gatos, CA", note: "Update on hundreds of children sponsored, head-count audits before tuition payments, and rising costs from civil unrest." },
   { date: "Dec 15, 2024", venue: "Presbyterian Church of Los Gatos", location: "Los Gatos, CA", note: "Food scarcity and immediate needs — windows, doors, dormitory bunk beds — at the new Juba schools." },
@@ -42,7 +33,7 @@ const VIDEOS: Video[] = [
     embed: "https://www.youtube-nocookie.com/embed/SPmvrtZbKGw?rel=0&modestbranding=1&vq=hd1080",
     eyebrow: "PCLG · 2018",
     title: "Gabriel tells his story.",
-    note: "An 8-minute talk at Presbyterian Church of Los Gatos: Gabriel's journey out of South Sudan and the start of HH4SS, in his own words.",
+    note: "An 8-minute talk at Presbyterian Church of Los Gatos: Gabriel's journey out of South Sudan and the start of HHSS, in his own words.",
   },
   {
     embed: "https://www.youtube-nocookie.com/embed/FKVRHtWJimQ?start=1&rel=0&modestbranding=1&vq=hd1080",
@@ -116,29 +107,11 @@ export default function Events() {
       {/* TALKS */}
       <section className="py-16 md:py-24 border-b-2 border-ink">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          {UPCOMING.length > 0 && (
-            <div className="mb-12">
-              <div className="font-display uppercase tracking-[0.2em] text-xs text-red mb-3">
-                Upcoming
-              </div>
-              <ul className="space-y-4">
-                {UPCOMING.map((t) => (
-                  <li
-                    key={`${t.date}-${t.venue}`}
-                    className="bg-purple text-paper border-2 border-ink p-5 md:p-6 shadow-[5px_5px_0_var(--ink)]"
-                  >
-                    <div className="font-display uppercase tracking-[0.15em] text-xs opacity-80 mb-1">
-                      {t.date} · {t.location}
-                    </div>
-                    <div className="font-display uppercase tracking-tight text-2xl md:text-3xl leading-tight mb-2">
-                      {t.venue}
-                    </div>
-                    {t.note && <p className="text-[15px] opacity-95 leading-relaxed">{t.note}</p>}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
+          <div className="mb-14 p-6 md:p-9 bg-purple text-paper border-2 border-ink shadow-[6px_6px_0_var(--ink)]">
+            <h2 className="font-display uppercase text-3xl md:text-5xl">Invite Gabriel or a board member to speak</h2>
+            <p className="mt-4 text-lg">Planning an event at your school, church, workplace or community group?</p>
+            <Link href="/contact?topic=speaking" className="mt-4 inline-block py-3 text-gold font-display uppercase underline underline-offset-4">Tell us about your event →</Link>
+          </div>
 
           <div className="flex items-baseline justify-between mb-6">
             <h2 className="font-display uppercase tracking-tight text-4xl md:text-6xl">

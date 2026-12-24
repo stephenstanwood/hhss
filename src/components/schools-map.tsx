@@ -6,7 +6,7 @@ const SCHOOLS = [
     key: "juba-primary",
     name: "Juba Integrated Primary",
     country: "South Sudan",
-    img: "/photos/schools/juba-3.jpg",
+    img: "/photos/field/juba-students-3.jpg",
   },
   {
     key: "juba-high",
@@ -61,7 +61,7 @@ export function SchoolsMap() {
               <div className="relative aspect-[4/3] bg-ink/10">
                 <Image
                   src={s.img}
-                  alt={s.name}
+                  alt={s.key === "juba-primary" ? "A teacher with students in a Juba classroom" : s.name}
                   fill
                   sizes="(max-width: 768px) 50vw, 33vw"
                   className="object-cover object-top"

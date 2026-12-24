@@ -47,7 +47,7 @@ const BG_CLASSES: Record<Testimonial["bg"], string> = {
 const RULE_CLASSES: Record<Testimonial["bg"], string> = {
   paper: "border-ink/20",
   purple: "border-paper/30",
-  orange: "border-paper/40",
+  orange: "border-ink/25",
 };
 
 export function Testimonials() {
@@ -73,7 +73,7 @@ export function Testimonials() {
           </div>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-6 md:gap-10">
+        <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
           {QUOTES.map((t, i) => (
             <Reveal key={t.author} variant="stamp" delay={i * 110}>
               <figure

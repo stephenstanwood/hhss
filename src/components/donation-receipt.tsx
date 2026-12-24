@@ -6,7 +6,7 @@ import { SCHOOL_YEAR_ITEMS, SCHOOL_YEAR_TOTAL } from "@/lib/school-year";
 
 const ITEMS = SCHOOL_YEAR_ITEMS.map((i) => ({ qty: 1, ...i }));
 
-const SUBTOTAL = SCHOOL_YEAR_TOTAL;
+const overhead = Math.round(SCHOOL_YEAR_TOTAL * 0.01);
 
 export function DonationReceipt() {
   return (
@@ -25,7 +25,7 @@ export function DonationReceipt() {
           HHSS · School Year Receipt
         </div>
         <div className="text-center text-[11px] text-ink-muted mb-5">
-          One Student · East Africa · 2026
+          Current Juba School Budget
         </div>
 
         <div className="border-y-2 border-dashed border-ink/40 py-4 space-y-2">
@@ -41,24 +41,19 @@ export function DonationReceipt() {
         </div>
 
         <div className="pt-4 space-y-1.5">
-          <div className="flex items-baseline justify-between">
-            <div className="text-ink-muted">Subtotal</div>
-            <div className="tabular-nums">${SUBTOTAL.toFixed(2)}</div>
-          </div>
-          <div className="flex items-baseline justify-between">
-            <div className="text-ink-muted">Overhead (~1%)</div>
-            <div className="tabular-nums">$5.00</div>
-          </div>
           <div className="flex items-baseline justify-between text-base pt-2 border-t border-ink/40 mt-2">
             <div className="font-display uppercase tracking-[0.15em] text-[12px]">
               Total
             </div>
             <div className="font-display tabular-nums text-2xl text-purple">
-              ${(SUBTOTAL + 5).toFixed(0)}.00
+              ${SCHOOL_YEAR_TOTAL.toFixed(2)}
             </div>
           </div>
         </div>
 
+        <p className="mt-3 text-xs text-ink-muted text-center">
+          Of each ${SCHOOL_YEAR_TOTAL} donated, about ${SCHOOL_YEAR_TOTAL - overhead} goes to school costs and ${overhead} (1%) to operations.
+        </p>
         <div className="mt-5 text-[11px] text-ink-muted text-center leading-relaxed">
           THANK YOU — ASANTE — APUOTH<br />
           501(c)(3) · EIN 82-5215402<br />
