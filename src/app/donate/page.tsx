@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { EmployerMatch } from "@/components/giving-tools";
+import { DonorSheet } from "@/components/donor-sheet";
 import { MatchBanner } from "@/components/match-banner";
 import { PayPalDonate } from "@/components/paypal-donate";
 import { PayPalOverlay } from "@/components/paypal-overlay";
@@ -47,8 +49,12 @@ export default function Donate() {
               <p className="mt-8 text-lg md:text-xl text-ink-soft max-w-xl leading-relaxed">
                 We're an all-volunteer 501(c)(3). Operating expenses run about
                 1%. The rest goes to tuition, uniforms, books, and meals.
-                Every donation is tax-deductible.
               </p>
+              <nav aria-label="Ways to give" className="flex flex-wrap gap-2 mt-6 font-display uppercase">
+                <a href="#monthly" className="px-4 py-3 border-2 border-ink bg-purple text-white shadow-[3px_3px_0_var(--ink)]">Give $42/mo</a>
+                <a href="#tiers" className="px-4 py-3 border-2 border-ink hover:bg-orange/20">One-time tiers</a>
+                <a href="#employer-match" className="px-4 py-3 border-2 border-ink hover:bg-orange/20">Employer match</a>
+              </nav>
             </div>
             <div className="lg:col-span-5">
               <div className="bg-paper border-2 border-ink p-6 md:p-8 shadow-[8px_8px_0_var(--ink)]">
@@ -73,7 +79,7 @@ export default function Donate() {
                 <p className="text-xs text-ink-muted mt-4 leading-relaxed">
                   Donations to Helping Hands for South Sudan are
                   tax-deductible to the fullest extent allowed by law.
-                  We'll email a receipt for any contribution.
+                  PayPal emails a receipt for gifts made online.
                 </p>
               </div>
             </div>
@@ -178,11 +184,12 @@ export default function Donate() {
               );
             })}
           </div>
+          <p className="text-center text-sm text-ink-soft mt-9">Credit card, debit card or PayPal · No PayPal account required for guest checkout.</p>
         </div>
       </section>
 
       {/* MONTHLY — the compounding option */}
-      <section className="py-16 md:py-24 bg-ink text-paper border-b-2 border-ink relative overflow-hidden">
+      <section id="monthly" className="scroll-mt-28 py-16 md:py-24 bg-ink text-paper border-b-2 border-ink relative overflow-hidden">
         <div className="absolute -right-24 -top-24 w-[420px] h-[420px] rounded-full bg-purple/30 blur-3xl pointer-events-none" />
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <div className="grid md:grid-cols-12 gap-10 items-center">
@@ -218,6 +225,8 @@ export default function Donate() {
       </section>
 
       {/* QUICK + CUSTOM */}
+      <EmployerMatch />
+      <DonorSheet />
       <section className="py-16 md:py-24 bg-paper-deep">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-2 gap-8 md:gap-14">
@@ -230,6 +239,7 @@ export default function Donate() {
                 right here and the site waits underneath.
               </p>
               <PayPalOverlay label="Pick your amount →" variant="primary" />
+              <p className="text-sm text-ink-soft mt-4">Credit card, debit card or PayPal · No PayPal account required for guest checkout.</p>
             </div>
 
             <div className="bg-paper border-2 border-ink p-7 md:p-8 shadow-[6px_6px_0_var(--ink)]">
@@ -255,8 +265,7 @@ export default function Donate() {
                 </li>
                 <li>
                   <strong className="text-ink block">Employer match:</strong>
-                  Many Bay Area employers will match charitable
-                  contributions. Ask your HR team.
+                  <a href="#employer-match" className="text-purple underline">Find us in your workplace portal →</a>
                 </li>
               </ul>
               <a

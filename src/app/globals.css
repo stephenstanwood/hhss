@@ -302,3 +302,23 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .gabriel-sig-animate path { animation: none; stroke-dasharray: none; }
 }
+
+@media print {
+  body:has(.donor-sheet) {
+    display: block;
+    background: white;
+    color: #161616;
+    min-height: 0;
+  }
+  body:has(.donor-sheet) > :not(main),
+  body:has(.donor-sheet) main > :not(.donor-sheet) { display: none !important; }
+  .donor-sheet { display: block; font: 11pt/1.38 Arial, sans-serif; max-width: 6.65in; margin: 0 auto; break-inside: avoid; }
+  .donor-sheet h2 { color: #56135c; line-height: 1; }
+  .donor-sheet h3 { font: 16pt/1.2 var(--font-display), Arial, sans-serif; text-transform: uppercase; margin: 15pt 0 5pt; border-top: 2px solid; padding-top: 6pt; }
+  .donor-sheet p + p { margin-top: 4pt; }
+  .donor-sheet table { width: 100%; border-collapse: collapse; }
+  .donor-sheet th, .donor-sheet td { text-align: left; padding-block: 2pt; border-bottom: 1px solid #bbb; font-weight: normal; }
+  .donor-sheet td { text-align: right; font-variant-numeric: tabular-nums; }
+  .donor-sheet tfoot :is(th,td) { font-weight: bold; }
+  .donor-sheet a { text-decoration: underline; }
+}

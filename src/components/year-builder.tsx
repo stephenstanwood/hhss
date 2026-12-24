@@ -1,5 +1,7 @@
 "use client";
 
+import { giftLabel } from "@/lib/giving";
+import { PayPalOverlay } from "@/components/paypal-overlay";
 import { MatchBanner } from "@/components/match-banner";
 import { useRef, useState } from "react";
 import {
@@ -221,7 +223,7 @@ export function YearBuilder() {
           <input
             type="hidden"
             name="item_name"
-            value="Helping Hands for South Sudan"
+            value={giftLabel(added)}
           />
           <input type="hidden" name="currency_code" value="USD" />
           <input type="hidden" name="return" value={DONATE_RETURN_URL} />
@@ -241,6 +243,13 @@ export function YearBuilder() {
               : `Make it real · give $${total} →`}
           </button>
         </form>
+        <p className="text-center text-sm text-paper/90 mt-3">
+          Credit card, debit card or PayPal. No PayPal account required for guest checkout.
+        </p>
+        <div className="text-center mt-5">
+          <PayPalOverlay label="Give $42/month →" variant="secondary" />
+          <p className="text-sm mt-3">Choose $42 and select monthly in PayPal.</p>
+        </div>
         <p className="text-center text-[13px] text-paper/70 mt-3">
           {complete
             ? "That's a whole year for one kid. Thank you."
