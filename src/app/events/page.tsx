@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { VideoFacade } from "@/components/video-facade";
 import Link from "next/link";
 
 export const metadata: Metadata = {
@@ -22,6 +23,8 @@ const TALK_HIGHLIGHTS: Talk[] = [
 ];
 
 type Video = {
+  poster: string;
+  duration: string;
   embed: string;
   eyebrow: string;
   title: string;
@@ -31,12 +34,14 @@ type Video = {
 const VIDEOS: Video[] = [
   {
     embed: "https://www.youtube-nocookie.com/embed/SPmvrtZbKGw?rel=0&modestbranding=1&vq=hd1080",
+    poster: "/photos/gabriel/speaking.jpg", duration: "8:41",
     eyebrow: "PCLG · 2018",
     title: "Gabriel tells his story.",
     note: "An 8-minute talk at Presbyterian Church of Los Gatos: Gabriel's journey out of South Sudan and the start of HHSS, in his own words.",
   },
   {
     embed: "https://www.youtube-nocookie.com/embed/FKVRHtWJimQ?start=1&rel=0&modestbranding=1&vq=hd1080",
+    poster: "/photos/field/trip-2020.jpg", duration: "2:44",
     eyebrow: "Trip · Feb 2020",
     title: "A trip set to music.",
     note: "Short musical video from the team's February 2020 trip to South Sudan and Uganda: the camps, the schools, the kids.",
@@ -77,16 +82,7 @@ export default function Events() {
           <div className="grid md:grid-cols-2 gap-8 md:gap-10">
             {VIDEOS.map((v) => (
               <article key={v.embed}>
-                <div className="aspect-video w-full bg-black border-2 border-paper/20 overflow-hidden">
-                  <iframe
-                    src={v.embed}
-                    title={v.title}
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                    className="w-full h-full"
-                    loading="lazy"
-                  />
-                </div>
+                <VideoFacade {...v} />
                 <div className="mt-5">
                   <div className="font-display uppercase tracking-[0.15em] text-[11px] text-paper/60 mb-2">
                     {v.eyebrow}

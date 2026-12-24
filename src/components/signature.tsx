@@ -22,7 +22,7 @@ export function GabrielSignature({
       viewBox="0 0 220 80"
       width={width}
       height={height}
-      className={className}
+      className={[className, animate ? "gabriel-sig-animate" : ""].join(" ")}
       aria-label="Gabriel's signature"
       role="img"
     >
@@ -56,12 +56,6 @@ export function GabrielSignature({
         {/* trailing arrow flourish */}
         <path d="M 200 72 L 207 68 M 200 72 L 207 76" />
       </g>
-      {animate && (
-        <style>{`
-          svg path { stroke-dasharray: 600; stroke-dashoffset: 600; animation: sig-draw 1.6s ease-out forwards; }
-          @keyframes sig-draw { to { stroke-dashoffset: 0; } }
-        `}</style>
-      )}
     </svg>
   );
 }

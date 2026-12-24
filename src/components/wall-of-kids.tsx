@@ -1,5 +1,6 @@
 "use client";
 
+import { useSyncExternalStore } from "react";
 import Image from "next/image";
 import { Lightbox } from "@/components/lightbox";
 
@@ -7,11 +8,9 @@ import { Lightbox } from "@/components/lightbox";
 // Day of Thanks events. Stephen's rule: no buildings, no backs of heads,
 // no distant crowds — only photos where the kids' faces read.
 const PHOTOS = [
-  { src: "/photos/june2026/gulu-girls-walking.jpg", caption: "Gulu Primary · June 2026" },
-  { src: "/photos/june2026/gulu-boy-grin.jpg", caption: "Gulu · June 2026" },
+  { src: "/photos/june2026/gulu-boy-grin.jpg", caption: "Gulu" },
   { src: "/photos/wall/jubahigh-01.jpg", caption: "Juba High" },
   { src: "/photos/field/students-feb23.jpg", caption: "Schoolmate" },
-  { src: "/photos/june2026/juba-girls-reading.jpg", caption: "Juba High · June 2026" },
   { src: "/photos/wall/schools-07.jpg", caption: "Juba Integrated" },
   { src: "/photos/godaddy/students-3.jpg", caption: "Three of ours" },
   { src: "/photos/wall/thanks-05-31-04_2.jpg", caption: "Day of Thanks" },
@@ -23,28 +22,14 @@ const PHOTOS = [
   { src: "/photos/wall/thanks-05-31-04.jpg", caption: "Day of Thanks" },
   { src: "/photos/wall/thanks-05-30-56.jpg", caption: "Day of Thanks" },
   { src: "/photos/field/juba-students-2.jpg", caption: "Juba" },
-  { src: "/photos/june2026/gulu-boys-tarp.jpg", caption: "Gulu · June 2026" },
-  { src: "/photos/june2026/gulu-girls-group.jpg", caption: "Gulu Primary · June 2026" },
-  { src: "/photos/schools/gulu-central-2026.jpg", caption: "Gulu High · June 2026" },
+  { src: "/photos/june2026/gulu-boys-tarp.jpg", caption: "Gulu" },
+  { src: "/photos/june2026/gulu-girls-group.jpg", caption: "Gulu Primary" },
   { src: "/photos/wall/schools-05.jpg", caption: "Assembly" },
   { src: "/photos/wall/thanks-05-30-57_1.jpg", caption: "Day of Thanks" },
   { src: "/photos/wall/thanks-05-30-58.jpg", caption: "Day of Thanks" },
   { src: "/photos/wall/jubahigh-04.jpg", caption: "Juba High" },
   { src: "/photos/godaddy/students-2.jpg", caption: "Students" },
   { src: "/photos/wall/thanks-05-31-00.jpg", caption: "Day of Thanks" },
-  { src: "/photos/field/juba-students-1.jpg", caption: "Juba" },
-  { src: "/photos/wall/jubahigh-05.jpg", caption: "Juba High" },
-  { src: "/photos/wall/thanks-05-30-58_1.jpg", caption: "Day of Thanks" },
-  { src: "/photos/godaddy/classroom-2.jpg", caption: "Classroom" },
-  { src: "/photos/wall/jubahigh-06.jpg", caption: "Juba High" },
-  { src: "/photos/wall/thanks-05-30-59.jpg", caption: "Day of Thanks" },
-  { src: "/photos/field/students-feb23-2.jpg", caption: "Schoolmate" },
-  { src: "/photos/wall/jubahigh-07.jpg", caption: "Juba High" },
-  { src: "/photos/wall/thanks-05-31-01_1.jpg", caption: "Day of Thanks" },
-  { src: "/photos/wall/bvs-girls.jpg", caption: "BVS girls" },
-  { src: "/photos/wall/jubahigh-08.jpg", caption: "Juba High" },
-  { src: "/photos/wall/thanks-05-30-58_2.jpg", caption: "Day of Thanks" },
-  { src: "/photos/wall/thanks-05-31-04_1.jpg", caption: "Day of Thanks" },
 ];
 
 const SPLIT = Math.ceil(PHOTOS.length / 2);
@@ -52,6 +37,10 @@ const ROW_A = PHOTOS.slice(0, SPLIT);
 const ROW_B = PHOTOS.slice(SPLIT);
 
 type RowPhoto = (typeof PHOTOS)[number];
+
+const subscribe = () => () => {};
+const client = () => true;
+const server = () => false;
 
 function Row({
   photos,
@@ -64,6 +53,7 @@ function Row({
   baseIndex: number;
   reverse?: boolean;
 }) {
+  const mounted = useSyncExternalStore(subscribe, client, server);
   return (
     <div
       className="marquee-track gap-3 md:gap-4 py-1.5 md:py-2 hover:[animation-play-state:paused]"
@@ -72,7 +62,7 @@ function Row({
         animationDirection: reverse ? "reverse" : undefined,
       }}
     >
-      {[...photos, ...photos].map((p, i) => (
+      {(mounted ? [...photos, ...photos] : photos).map((p, i) => (
         <button
           key={`${p.src}-${i}`}
           type="button"
@@ -87,9 +77,10 @@ function Row({
             <Image
               src={p.src}
               alt={p.caption}
-              fill
-              sizes="(max-width: 640px) 160px, (max-width: 1024px) 224px, 240px"
-              className="object-cover object-top"
+              quality={70}
+              width={240}
+              height={240}
+              className="size-full object-cover object-top"
             />
           </div>
         </button>
@@ -103,6 +94,9 @@ export function WallOfKids() {
     <Lightbox photos={PHOTOS}>
       {(open) => (
         <div className="relative -mx-4 sm:-mx-6 lg:-mx-8 overflow-hidden">
+          <div className="md:hidden relative z-10 mx-auto mb-3 w-fit border-2 border-ink px-4 py-2 bg-orange text-ink shadow-[3px_3px_0_var(--ink)] -rotate-2 font-display text-xl uppercase">
+            1,500+ students · 6 schools
+          </div>
           {/* Edge fades */}
           <div
             aria-hidden="true"

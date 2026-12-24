@@ -35,6 +35,14 @@ export function Lightbox({ photos, className = "", children }: Props) {
   useEffect(() => {
     if (index === null) return;
     const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Tab") {
+        const buttons = Array.from(dialogRef.current?.querySelectorAll("button") ?? []);
+        if (!buttons.length) return;
+        const at = buttons.findIndex(button => document.activeElement === button);
+        e.preventDefault();
+        const offset = at === -1 ? (e.shiftKey ? -1 : 0) : at + (e.shiftKey ? -1 : 1);
+        buttons[(offset + buttons.length) % buttons.length].focus();
+      }
       if (e.key === "Escape") close();
       if (e.key === "ArrowRight") next();
       if (e.key === "ArrowLeft") prev();
@@ -99,7 +107,7 @@ export function Lightbox({ photos, className = "", children }: Props) {
             type="button"
             onClick={close}
             aria-label="Close"
-            className="absolute z-10 top-4 right-4 md:top-6 md:right-6 w-10 h-10 border-2 border-paper text-paper text-lg flex items-center justify-center hover:bg-paper hover:text-ink transition-colors"
+            className="absolute z-10 top-4 right-4 md:top-6 md:right-6 w-11 h-11 border-2 border-paper text-paper text-lg flex items-center justify-center hover:bg-paper hover:text-ink transition-colors"
           >
             ×
           </button>

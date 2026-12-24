@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { GabrielSignature } from "@/components/signature";
 import { MatchBanner } from "@/components/match-banner";
 import Link from "next/link";
 import { Marquee } from "@/components/marquee";
@@ -365,6 +366,7 @@ export default function Home() {
                 and personally confirms head counts before tuition is paid.
               </p>
 
+              <GabrielSignature animate className="text-purple" />
               <Link
                 href="/our-story"
                 className="inline-flex items-center font-display uppercase tracking-wider text-sm border-b-2 border-ink hover:text-purple hover:border-purple pb-1 mt-3"
@@ -412,8 +414,8 @@ export default function Home() {
       {/* FULL-BLEED PHOTO BAND — visual breath between sections */}
       <section className="relative h-[60vh] min-h-[420px] max-h-[640px] overflow-hidden border-b-2 border-ink">
         <Image
-          src="/photos/field/juba-students-1.jpg"
-          alt="Children at a partner school in Juba"
+          src="/photos/june2026/juba-girls-reading.jpg"
+          alt="Students reading together at Juba Integrated High"
           fill
           sizes="100vw"
           className="object-cover"
@@ -545,27 +547,24 @@ export default function Home() {
 
       <TornEdge from="var(--paper-deep)" to="var(--purple)" />
 
-      {/* MANDELA QUOTE BAND — brand asset */}
-      <section className="bg-purple py-12 md:py-16 border-b-2 border-ink">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Reveal variant="rise">
-            <div className="border-2 border-paper/20 p-3 md:p-4 bg-paper">
-              <Image
-                src="/photos/brand/mandela.jpg"
-                alt="Nelson Mandela quote: It is not beyond our power to create a world in which all children have access to good education."
-                width={664}
-                height={664}
-                sizes="(max-width: 768px) 90vw, 600px"
-                className="w-full h-auto block"
-              />
-            </div>
-          </Reveal>
+      <section className="bg-purple text-paper border-b-2 border-ink grid md:grid-cols-2">
+        <div className="relative min-h-72 md:min-h-[36rem]">
+          <Image src="/photos/field/juba-classroom-2026.jpg" alt="Students in a Juba classroom" fill
+            sizes="(max-width:767px) 100vw, 50vw" className="object-cover" />
         </div>
+        <figure className="self-center max-w-3xl px-6 py-14 lg:p-20">
+          <blockquote className="font-display uppercase text-4xl sm:text-5xl lg:text-6xl leading-[1.07]">
+            “It is not beyond our power to create a world in which
+            <span className="text-[#ffd665]"> all children </span>
+            have access to good education.”
+          </blockquote>
+          <figcaption className="font-hand text-3xl mt-7">Nelson Mandela</figcaption>
+        </figure>
       </section>
 
       {/* CTA — build one student's year, line by line */}
       <section className="relative py-24 md:py-32 bg-purple text-paper overflow-hidden">
-        <div className="absolute inset-0 opacity-45 pointer-events-none" aria-hidden="true">
+        <div className="absolute inset-x-0 top-0 text-paper/75 py-3 pointer-events-none [&_.marquee-track>div]:text-sm [&_.marquee-track_span]:text-current" aria-hidden="true">
           <Marquee
             items={["donate", "give", "support", "asante", "education", "future", "act"]}
             separator="○"
