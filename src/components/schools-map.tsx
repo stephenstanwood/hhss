@@ -59,7 +59,7 @@ export function SchoolsMap() {
           <path d="M350 58V24l-5 10 5-3 5 3-5-10" stroke="currentColor" strokeWidth="1.4"/><text x="346" y="17" fontSize="11">N</text>
         </svg>
         {schools.map((s, i) => (
-          <button type="button" key={s.name} aria-label={s.name} aria-pressed={selected === i}
+          <button type="button" key={s.name} aria-label={`${i + 1}, ${s.name}`} aria-pressed={selected === i}
             aria-controls="school-profile" onClick={() => choose(i)}
             style={{ left: s.x / 3.8 + "%", top: s.y / 4.16 + "%" }}
             className="absolute -translate-x-1/2 -translate-y-1/2 grid place-items-center min-w-11 min-h-11 size-[12%] rounded-full focus-visible:outline-4 focus-visible:outline-purple">
